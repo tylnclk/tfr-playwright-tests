@@ -1,13 +1,20 @@
 export class HomePage {
     constructor(page) {
         this.page = page;
-        this.userName = page.getByRole('banner').getByText('TESTCASE INTERVIEW');
-        this.userRole = page.getByRole('banner').getByText('Restaurant');
+        this.header = page.getByRole('banner');
         this.searchInput = page.getByRole('textbox', { name: 'Search' });
         this.deliveryStartInput = page.getByRole('textbox').filter({ hasText: 'Delivery Start' }).getByRole('textbox');
         this.deliveryEndInput = page.getByRole('textbox').filter({ hasText: 'Delivery End' }).getByRole('textbox');
         this.openCalendar = page.locator('.flatpickr-calendar.open');
         this.tableRows = page.getByRole('row');
+    }
+
+    userName(displayName) {
+        return this.header.getByText(displayName, { exact: true });
+    }
+
+    userRole(role) {
+        return this.header.getByText(role, { exact: true });
     }
 
     async pickDate(input, dateLabel) {

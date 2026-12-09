@@ -1,6 +1,7 @@
 import { test, expect } from '../fixtures/pageFixtures.js';
 import { restaurantUser } from '../test-data/users.js';
 import { emptyFieldCases, requiredFieldMessage } from '../test-data/loginValidation.js';
+import { filteredHomeQuery } from '../test-data/navigation.js';
 
 test('logs in successfully with a valid user', async ({ loginPage, homePage }) => {
     await loginPage.goto();
@@ -26,3 +27,17 @@ for (const { name, username, password, expectedErrors } of emptyFieldCases) {
         await expect(page).toHaveURL(/\/panel\/login/);
     });
 }
+
+test('redirects to the login page when the user is not logged in', async ({ homePage, loginPage, page }) => {
+    await homePage.goto();
+    await expect(page).toHaveURL(/\/panel\/login/);
+    await expect(loginPage.signInButton).toBeVisible();
+});
+
+test('returns to the requested page after login', async ({ homePage, loginPage, page }) => {
+    await homePage.goto(filteredHomeQuery);
+    await expect(page).toHaveURL(/\/panel\/login\?redirect=/);
+    await loginPage.login(process.env.TFR_USERNAME, process.env.TFR_PASSWORD);
+    await expect(page).toHaveURL(`/panel/${filteredHomeQuery}`);
+    await expect(homePage.searchInput).toBeVisible();
+});

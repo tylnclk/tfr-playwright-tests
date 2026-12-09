@@ -9,6 +9,10 @@ export class HomePage {
         this.tableRows = page.getByRole('row');
     }
 
+    async goto(query = '') {
+        await this.page.goto(`/panel/${query}`);
+    }
+
     userName(displayName) {
         return this.header.getByText(displayName, { exact: true });
     }

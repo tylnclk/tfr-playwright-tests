@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures/pageFixtures.js';
 import { restaurantUser } from '../test-data/users.js';
+import { emptyFieldCases, requiredFieldMessage } from '../test-data/loginValidation.js';
 
 test('logs in successfully with a valid user', async ({ loginPage, homePage }) => {
     await loginPage.goto();
@@ -16,3 +17,12 @@ test('Sign In is disabled until the terms checkbox is checked', async ({ loginPa
     await loginPage.termsCheckbox.check();
     await expect(loginPage.signInButton).toBeEnabled();
 });
+
+for (const { name, username, password, expectedErrors } of emptyFieldCases) {
+    test(`shows a required field error when ${name}`, async ({ loginPage, page }) => {
+        await loginPage.goto();
+        await loginPage.login(username, password);
+        await expect(loginPage.errorMessage(requiredFieldMessage)).toHaveCount(expectedErrors);
+        await expect(page).toHaveURL(/\/panel\/login/);
+    });
+}

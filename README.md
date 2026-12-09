@@ -66,7 +66,7 @@ The dev environment is protected by Cloudflare Access (email one-time code). Bef
 npx playwright codegen --save-storage=.auth/cloudflare.json https://dev.tfroperations.com/panel/login
 ```
 
-Log in through the Cloudflare screen in the browser that opens, then close the browser. The session is saved to `.auth/cloudflare.json` (ignored by git) and the tests use it automatically.
+Log in through the Cloudflare screen in the browser that opens, then close the browser. The session is saved to `.auth/cloudflare.json` (ignored by git) and the tests use it automatically. Log in only through the Cloudflare screen, not to TFR Dispatch: the tests expect to start logged out (`TC-L08`, `TC-L09`).
 
 ## Running tests
 
@@ -119,7 +119,7 @@ Test cases for login and order search are in `test-cases/test-cases-for-TFR.xlsx
 
 Automated with Playwright:
 
-- `TC-L01`, `TC-L02`, `TC-L03`, `TC-L05`, `TC-L06`: `tests/login.spec.js`
+- `TC-L01`, `TC-L02`, `TC-L03`, `TC-L05`, `TC-L06`, `TC-L08`, `TC-L09`: `tests/login.spec.js`
 - `TC-S01`: `tests/order-search.spec.js`
 
 The other cases are manual. `TC-L04` and `TC-L07` send a failed login, so they are not automated (see *Known limitations*).
@@ -133,4 +133,4 @@ The other cases are manual. `TC-L04` and `TC-L07` send a failed login, so they a
 ## Known limitations
 
 - **CI runs fail on the dev environment.** The dev environment is protected by Cloudflare Access, which the GitHub-hosted runner cannot pass. The workflow itself works (dependencies install, tests run, reports and artifacts are uploaded, and the run fails when tests fail), but the tests need a Cloudflare service token to pass in CI. Locally they pass with a saved session (see *Dev environment access*).
-- **Failed logins lock the test account.** After repeated failed logins, the dev environment shows "Too many failed login attempts. Please try again later." and blocks login for a while. For this reason, the cases that send a failed login (`TC-L04`, `TC-L07`) are manual. It is not known whether the lock is per account or per IP.
+- **Repeated failed logins block login.** After repeated failed logins, the dev environment shows "Too many failed login attempts. Please try again later." and blocks login for a while. For this reason, the cases that send a failed login (`TC-L04`, `TC-L07`) are manual. It is not known whether the lock is per account or per IP.

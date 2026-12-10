@@ -12,7 +12,7 @@ E2E tests for the TFR Dispatch restaurant panel, written with Playwright and Pag
 - Playwright Test (JavaScript)
 - Page Object Model
 - GitHub Actions
-- Node.js 20
+- Node.js 24
 
 ## Project structure
 
@@ -30,7 +30,7 @@ playwright.config.js              Playwright configuration
 
 ### Prerequisites
 
-- Node.js 20 or later
+- Node.js 24 or later
 - The test user credentials provided with the assignment
 
 ### Install

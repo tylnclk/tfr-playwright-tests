@@ -8,6 +8,7 @@ export class HomePage {
         this.openCalendar = page.locator('.flatpickr-calendar.open');
         this.tableRows = page.getByRole('row');
         this.orderCounter = page.getByText(/Showing/);
+        this.noDataMessage = page.getByText('No data available');
     }
 
     async goto(query = '') {

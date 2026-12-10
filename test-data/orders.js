@@ -4,3 +4,6 @@ export const helloWorldOrder = {
     deliveryDateInTable: '12/12/2026',
     counterText: 'Showing 1 / 1 | Active: 1 | Cancelled: 0',
 };
+
+export const missingOrderName = 'no such order';
+export const emptyCounterText = 'Showing 0 / 0 | Active: 0 | Cancelled: 0';

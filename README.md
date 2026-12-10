@@ -12,7 +12,7 @@ E2E tests for the TFR Dispatch restaurant panel, written with Playwright and Pag
 - Playwright Test (JavaScript)
 - Page Object Model
 - GitHub Actions
-- Node.js 20
+- Node.js 24
 
 ## Project structure
 
@@ -30,7 +30,7 @@ playwright.config.js              Playwright configuration
 
 ### Prerequisites
 
-- Node.js 20 or later
+- Node.js 24 or later
 - The test user credentials provided with the assignment
 
 ### Install
@@ -101,6 +101,7 @@ The GitHub Actions workflow (`.github/workflows/playwright.yml`) runs on every p
 Test results are available in the workflow run:
 
 - The test output is shown in the **Run Playwright tests** step log.
+- Failed tests are listed on the **Summary** page of the workflow run: "Playwright Run Summary" names all failed tests, and the error details are shown as annotations. GitHub shows only the first 10 error annotations, so when many tests fail, the remaining details are in the step log and the HTML report.
 - Two artifacts are uploaded after every run, even when tests fail:
     - `playwright-report`: the HTML report
     - `test-results`: failure screenshots, traces, videos and `junit.xml`
@@ -133,5 +134,5 @@ The other cases are manual. `TC-L04` and `TC-L07` send a failed login, so they a
 
 ## Known limitations
 
-- **CI runs fail on the dev environment.** The dev environment is protected by Cloudflare Access, which the GitHub-hosted runner cannot pass. The workflow itself works (dependencies install, tests run, reports and artifacts are uploaded, and the run fails when tests fail), but the tests need a Cloudflare service token to pass in CI. Locally they pass with a saved session (see *Dev environment access*).
+- **CI runs fail on the dev environment.** The dev environment is protected by Cloudflare Access, which the GitHub-hosted runner cannot pass. The workflow itself works (dependencies install, tests run, reports and artifacts are uploaded, and the run fails when tests fail), but the tests need a Cloudflare service token to pass in CI. Locally they pass with a saved session (see *Dev environment access*). Because each test waits for its timeout on the Cloudflare screen and is retried twice, a CI run takes about 15 minutes.
 - **Repeated failed logins block login.** After repeated failed logins, the dev environment shows "Too many failed login attempts. Please try again later." and blocks login for a while. For this reason, the cases that send a failed login (`TC-L04`, `TC-L07`) are manual. It is not known whether the lock is per account or per IP.

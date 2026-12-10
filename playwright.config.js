@@ -10,7 +10,7 @@ import path from 'path';
 import fs from 'fs';
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 const cloudflareState = '.auth/cloudflare.json';
-const storageState = fs.existsSync(cloudflareState) ? cloudflareState : undefined;  
+const storageState = fs.existsSync(cloudflareState) ? cloudflareState : undefined;
 
 /**
  * @see https://playwright.dev/docs/test-configuration
@@ -31,6 +31,7 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never' }],
     ['junit', { outputFile: 'test-results/junit.xml' }],
+    process.env.CI ? ['github'] : ['null'],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {

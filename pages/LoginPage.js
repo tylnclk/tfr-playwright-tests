@@ -17,4 +17,8 @@ export class LoginPage {
         await this.termsCheckbox.check();
         await this.signInButton.click();
     }
+
+    errorMessage(text) {
+        return this.page.getByText(text, { exact: true });
+    }
 }

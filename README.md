@@ -4,7 +4,7 @@ E2E tests for the TFR Dispatch restaurant panel, written with Playwright and Pag
 
 ## What is covered
 
-- **Login:** a valid user logs in and is shown as "Restaurant".
+- **Login:** a valid user logs in and is shown as "Restaurant". The login form keeps Sign In disabled until the terms checkbox is checked, and shows "This field is required" for empty username and password fields.
 - **Order search:** on the Home page, the order `interview-hello-world` is found by delivery date (2026-12-12) and order name.
 
 ## Tech stack
@@ -17,6 +17,7 @@ E2E tests for the TFR Dispatch restaurant panel, written with Playwright and Pag
 ## Project structure
 
 ```
+fixtures/                         Playwright fixtures that provide the page objects
 pages/                            Page objects (LoginPage, HomePage)
 tests/                            Test files (login, order search)
 test-data/                        Test data kept out of the page objects
@@ -65,7 +66,7 @@ The dev environment is protected by Cloudflare Access (email one-time code). Bef
 npx playwright codegen --save-storage=.auth/cloudflare.json https://dev.tfroperations.com/panel/login
 ```
 
-Log in through the Cloudflare screen in the browser that opens, then close the browser. The session is saved to `.auth/cloudflare.json` (ignored by git) and the tests use it automatically.
+Log in through the Cloudflare screen in the browser that opens, then close the browser. The session is saved to `.auth/cloudflare.json` (ignored by git) and the tests use it automatically. Log in only through the Cloudflare screen, not to TFR Dispatch: the tests expect to start logged out (`TC-L08`, `TC-L09`).
 
 ## Running tests
 
@@ -114,19 +115,22 @@ The workflow reads these settings from the repository:
 
 ## Test cases
 
-Manual test cases for login and order search are in `test-cases/test-cases-for-TFR.xlsx` (IDs: `TC-L` = login, `TC-S` = order search).
+Test cases for login and order search are in `test-cases/test-cases-for-TFR.xlsx` (IDs: `TC-L` = login, `TC-S` = order search).
 
-Two of them are automated with Playwright:
+Automated with Playwright:
 
-- `TC-L01`: `tests/login.spec.js`
+- `TC-L01`, `TC-L02`, `TC-L03`, `TC-L05`, `TC-L06`, `TC-L08`, `TC-L09`: `tests/login.spec.js`
 - `TC-S01`: `tests/order-search.spec.js`
 
-The other cases are manual.
+The other cases are manual. `TC-L04` and `TC-L07` send a failed login, so they are not automated (see *Known limitations*).
 
 ## Design notes
 
-- Page objects are created directly in each test. Fixtures were not used because, with two tests, the setup is only two lines.
+- Page objects are provided to the tests through Playwright fixtures (`fixtures/pageFixtures.js`), so tests do not create them.
+- The required-field checks use one data-driven test. The cases are in `test-data/loginValidation.js`, so a new case needs only a new data row.
+- Negative login tests use placeholder values instead of real credentials, so they do not send a failed login for the test account.
 
 ## Known limitations
 
 - **CI runs fail on the dev environment.** The dev environment is protected by Cloudflare Access, which the GitHub-hosted runner cannot pass. The workflow itself works (dependencies install, tests run, reports and artifacts are uploaded, and the run fails when tests fail), but the tests need a Cloudflare service token to pass in CI. Locally they pass with a saved session (see *Dev environment access*).
+- **Repeated failed logins block login.** After repeated failed logins, the dev environment shows "Too many failed login attempts. Please try again later." and blocks login for a while. For this reason, the cases that send a failed login (`TC-L04`, `TC-L07`) are manual. It is not known whether the lock is per account or per IP.

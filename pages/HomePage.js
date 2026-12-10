@@ -7,6 +7,8 @@ export class HomePage {
         this.deliveryEndInput = page.getByRole('textbox').filter({ hasText: 'Delivery End' }).getByRole('textbox');
         this.openCalendar = page.locator('.flatpickr-calendar.open');
         this.tableRows = page.getByRole('row');
+        this.orderCounter = page.getByText(/Showing/);
+        this.noDataMessage = page.getByText('No data available');
     }
 
     async goto(query = '') {

@@ -5,7 +5,7 @@ E2E tests for the TFR Dispatch restaurant panel, written with Playwright and Pag
 ## What is covered
 
 - **Login:** a valid user logs in and is shown as "Restaurant". The login form keeps Sign In disabled until the terms checkbox is checked, and shows "This field is required" for empty username and password fields.
-- **Order search:** on the Home page, the order `interview-hello-world` is found by delivery date (2026-12-12) and order name.
+- **Order search:** on the Home page, the order `interview-hello-world` is found by delivery date (2026-12-12) and order name. A search with a non-existent order name, or a date range that does not include the order, shows no orders.
 
 ## Tech stack
 
@@ -120,7 +120,7 @@ Test cases for login and order search are in `test-cases/test-cases-for-TFR.xlsx
 Automated with Playwright:
 
 - `TC-L01`, `TC-L02`, `TC-L03`, `TC-L05`, `TC-L06`, `TC-L08`, `TC-L09`: `tests/login.spec.js`
-- `TC-S01`: `tests/order-search.spec.js`
+- `TC-S01`, `TC-S02`, `TC-S03`: `tests/order-search.spec.js`
 
 The other cases are manual. `TC-L04` and `TC-L07` send a failed login, so they are not automated (see *Known limitations*).
 
@@ -129,6 +129,7 @@ The other cases are manual. `TC-L04` and `TC-L07` send a failed login, so they a
 - Page objects are provided to the tests through Playwright fixtures (`fixtures/pageFixtures.js`), so tests do not create them.
 - The required-field checks use one data-driven test. The cases are in `test-data/loginValidation.js`, so a new case needs only a new data row.
 - Negative login tests use placeholder values instead of real credentials, so they do not send a failed login for the test account.
+- Tests that expect no orders first show the order, then change the search or the dates, and wait for "No data available". While the table is loading, the counter already shows "Showing 0 / 0", so checking only the counter could pass before the search finishes.
 
 ## Known limitations
 

@@ -13,4 +13,5 @@ test('finds the order by delivery date and order name', async ({ loginPage, home
     const orderRow = homePage.orderRow(helloWorldOrder.name);
     await expect(orderRow).toBeVisible();
     await expect(orderRow).toContainText(helloWorldOrder.deliveryDateInTable);
+    await expect(homePage.orderCounter).toHaveText(helloWorldOrder.counterText);
 });

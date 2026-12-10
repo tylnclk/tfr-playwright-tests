@@ -101,7 +101,7 @@ The GitHub Actions workflow (`.github/workflows/playwright.yml`) runs on every p
 Test results are available in the workflow run:
 
 - The test output is shown in the **Run Playwright tests** step log.
-- Failed tests are listed as annotations on the **Summary** page of the workflow run, with the total count in "Playwright Run Summary". GitHub shows only the first 10 error annotations, so when many tests fail, the full list is in the step log and the HTML report.
+- Failed tests are listed on the **Summary** page of the workflow run: "Playwright Run Summary" names all failed tests, and the error details are shown as annotations. GitHub shows only the first 10 error annotations, so when many tests fail, the remaining details are in the step log and the HTML report.
 - Two artifacts are uploaded after every run, even when tests fail:
     - `playwright-report`: the HTML report
     - `test-results`: failure screenshots, traces, videos and `junit.xml`

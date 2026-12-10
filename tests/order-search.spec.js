@@ -2,11 +2,13 @@ import { test, expect } from '../fixtures/pageFixtures.js';
 import { helloWorldOrder, missingOrderName, emptyCounterText } from '../test-data/orders.js';
 import { restaurantUser } from '../test-data/users.js';
 
-test('finds the order by delivery date and order name', async ({ loginPage, homePage }) => {
+test.beforeEach(async ({ loginPage, homePage }) => {
     await loginPage.goto();
     await loginPage.login(process.env.TFR_USERNAME, process.env.TFR_PASSWORD);
     await expect(homePage.userName(restaurantUser.displayName)).toBeVisible();
+});
 
+test('finds the order by delivery date and order name', async ({ homePage }) => {
     await homePage.filterByDeliveryDates(helloWorldOrder.deliveryDateLabel, helloWorldOrder.deliveryDateLabel);
     await homePage.searchOrder(helloWorldOrder.name);
 
@@ -16,11 +18,7 @@ test('finds the order by delivery date and order name', async ({ loginPage, home
     await expect(homePage.orderCounter).toHaveText(helloWorldOrder.counterText);
 });
 
-test('shows no orders when the order name does not exist', async ({ loginPage, homePage }) => {
-    await loginPage.goto();
-    await loginPage.login(process.env.TFR_USERNAME, process.env.TFR_PASSWORD);
-    await expect(homePage.userName(restaurantUser.displayName)).toBeVisible();
-
+test('shows no orders when the order name does not exist', async ({ homePage }) => {
     await homePage.filterByDeliveryDates(helloWorldOrder.deliveryDateLabel, helloWorldOrder.deliveryDateLabel);
     await expect(homePage.orderRow(helloWorldOrder.name)).toBeVisible();
 
